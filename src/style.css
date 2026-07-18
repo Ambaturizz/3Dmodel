@@ -1,0 +1,305 @@
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #121212;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #2a2a35 0%, #101014 100%);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  touch-action: none; /* Prevent browser touch actions like scrolling */
+}
+
+#canvas-container:active {
+  cursor: grabbing;
+}
+
+/* Pain Selector */
+.pain-selector {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  user-select: none;
+  width: 320px;
+}
+
+.pain-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333333;
+  letter-spacing: 0.5px;
+}
+
+.pain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pain-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.pain-item:hover {
+  border-color: #dddddd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.pain-item.selected {
+  border-color: #c93d30;
+  background-color: #fff8f8;
+}
+
+.pain-item-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pain-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pain-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.pain-item.selected .pain-item-title {
+  color: #c93d30;
+}
+
+.pain-item-desc {
+  font-size: 12px;
+  color: #888888;
+}
+
+/* Adjust brush slider container for white card */
+.pain-selector .brush-size-container {
+  border-top: 1px solid #eeeeee;
+  padding-top: 16px;
+  margin-top: 8px;
+}
+.pain-selector .brush-size-container label {
+  color: #555555;
+  font-weight: 600;
+}
+
+/* Mode indicator */
+.mode-indicator {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 25, 0.8);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.mode-indicator.show {
+  opacity: 1;
+}
+
+.mode-indicator span {
+  color: #4ade80;
+}
+
+/* Eraser Button */
+.eraser-btn {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(20, 20, 25, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  z-index: 10;
+  user-select: none;
+  cursor: pointer;
+  color: white;
+  font-weight: 500;
+}
+
+.eraser-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  background: rgba(40, 40, 45, 0.8);
+}
+
+.eraser-btn.selected {
+  background: rgba(70, 70, 80, 0.9);
+  border-color: #ffffff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.eraser-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Part Selector */
+.part-selector {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: rgba(20, 20, 25, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.part-title {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a0a0b0;
+  text-align: center;
+}
+
+.part-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Custom scrollbar for part buttons */
+.part-buttons::-webkit-scrollbar {
+  width: 6px;
+}
+.part-buttons::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.part-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.part-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.part-btn.active {
+  background: #4ade80;
+  color: #121212;
+  font-weight: 600;
+  border-color: #4ade80;
+}
+
+/* Brush Size Slider */
+.brush-size-container {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+
+.brush-size-container label {
+  font-size: 13px;
+  color: #a0a0b0;
+  font-weight: 500;
+}
+
+#brush-slider {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #4ade80;
+}
+
+/* Presspoint Logo */
+#presspoint-logo {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 250px;
+  height: auto;
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
