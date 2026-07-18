@@ -19,7 +19,7 @@ const raycaster = new THREE.Raycaster();
 const container = document.getElementById('canvas-container');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 1.5, 4);
+camera.position.set(0, 0, 4);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -30,6 +30,7 @@ container.appendChild(renderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
+controls.enablePan = false; // Prevent model from moving out of center
 
 // --- Lighting ---
 const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
@@ -54,13 +55,20 @@ let partsModel = null;
 let activeModel = null;
 const loader = new GLTFLoader();
 
+let globalOffset = null;
+
 function setupModel(model) {
-  // Center model
-  const box = new THREE.Box3().setFromObject(model);
-  const center = box.getCenter(new THREE.Vector3());
-  model.position.x += (model.position.x - center.x);
-  model.position.y += (model.position.y - center.y);
-  model.position.z += (model.position.z - center.z);
+  // Center model consistently across all parts
+  if (!globalOffset) {
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    globalOffset = new THREE.Vector3(
+      model.position.x - center.x,
+      model.position.y - center.y,
+      model.position.z - center.z
+    );
+  }
+  model.position.add(globalOffset);
   
   // Ensure unique materials and vertex color support
   model.traverse((child) => {
